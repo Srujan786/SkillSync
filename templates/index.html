@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SkillSync AI</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .field-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .field-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        hr {
+            margin: 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>SkillSync AI</h1>
+    <p>Compare Curriculum vs Job Market</p>
+
+    <form method="POST">
+            <div class="field-group">
+                <label for="domain">Industry / Domain</label>
+                <select name="domain" id="domain">
+                    <option value="" disabled {% if domain is not defined or domain == '' %}selected{% endif %}>Select Industry/Domain (Optional)</option>
+                    <option value="software" {% if domain == 'software' %}selected{% endif %}>Software Engineering</option>
+                    <option value="data" {% if domain == 'data' %}selected{% endif %}>Data Science</option>
+                    <option value="marketing" {% if domain == 'marketing' %}selected{% endif %}>Marketing</option>
+                    <option value="design" {% if domain == 'design' %}selected{% endif %}>Design</option>
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="syllabus">Syllabus Skill</label>
+                <select name="syllabus" id="syllabus">
+                    <option value="" disabled {% if syllabus is not defined or syllabus == '' %}selected{% endif %}>Select a syllabus skill</option>
+                    <option value="python" {% if syllabus == 'python' %}selected{% endif %}>Python</option>
+                    <option value="java" {% if syllabus == 'java' %}selected{% endif %}>Java</option>
+                    <option value="sql" {% if syllabus == 'sql' %}selected{% endif %}>SQL</option>
+                    <option value="machine learning" {% if syllabus == 'machine learning' %}selected{% endif %}>Machine Learning</option>
+                    <option value="data analysis" {% if syllabus == 'data analysis' %}selected{% endif %}>Data Analysis</option>
+                    <option value="project management" {% if syllabus == 'project management' %}selected{% endif %}>Project Management</option>
+                    <option value="ui/ux design" {% if syllabus == 'ui/ux design' %}selected{% endif %}>UI/UX Design</option>
+                    <option value="digital marketing" {% if syllabus == 'digital marketing' %}selected{% endif %}>Digital Marketing</option>
+                </select>
+            </div>
+            <div class="field-group">
+                <input type="text" name="market" placeholder="Enter market skills" value="{{ market if market is defined else '' }}">
+            </div>
+            <button type="submit">Analyze</button>
+        </form>
+    {% if score is defined %}
+        <hr>
+
+        <h3>Selected Domain:</h3>
+        <p>{{ domain if domain else 'General' }}</p>
+
+        <h2>Relevance Score: {{score}}%</h2>
+
+        <h3>Matched Skills:</h3>
+        <p>{{matched}}</p>
+
+        <h3>Missing Skills:</h3>
+        <p>{{missing}}</p>
+
+        <h3>Suggestions:</h3>
+        <p>{{suggestions}}</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
